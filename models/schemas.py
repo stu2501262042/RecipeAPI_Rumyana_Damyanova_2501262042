@@ -3,6 +3,7 @@ from typing import Literal, Optional
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 UnitType = Literal["g", "ml", "pcs"]
+DifficultyType = Literal["easy", "medium", "hard"]
 
 
 def _validate_non_empty_text(value: str, field_name: str) -> str:
@@ -114,6 +115,7 @@ class RecipeBase(BaseModel):
     servings: int = Field(..., gt=0)
     author_id: int = Field(..., gt=0)
     category_id: Optional[int] = Field(default=None, gt=0)
+    difficulty: DifficultyType = Field(default="medium")
 
     @field_validator("title")
     @classmethod
@@ -137,6 +139,7 @@ class RecipeUpdate(BaseModel):
     servings: Optional[int] = Field(default=None, gt=0)
     author_id: Optional[int] = Field(default=None, gt=0)
     category_id: Optional[int] = Field(default=None, gt=0)
+    difficulty: Optional[DifficultyType] = None
 
     @field_validator("title")
     @classmethod
@@ -163,6 +166,7 @@ class RecipeResponse(BaseModel):
     servings: int
     author_id: int
     category_id: Optional[int] = None
+    difficulty: DifficultyType
 
 
 # --- Recipe <-> Ingredient ---
@@ -196,3 +200,4 @@ class ScaledRecipeResponse(BaseModel):
     author_id: int
     category_id: Optional[int] = None
     ingredients: list[RecipeIngredientResponse]
+    difficulty: DifficultyType

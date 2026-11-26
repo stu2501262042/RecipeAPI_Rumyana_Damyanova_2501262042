@@ -51,6 +51,10 @@ class Recipe(Base):
         UniqueConstraint("author_id", "title", name="uq_recipe_author_title"),
         CheckConstraint("prep_time > 0", name="ck_recipe_prep_time_positive"),
         CheckConstraint("servings > 0", name="ck_recipe_servings_positive"),
+        CheckConstraint(
+            "difficulty IN ('easy', 'medium', 'hard')",
+            name="ck_recipe_difficulty_valid",
+        ),
     )
 
     id = Column(Integer, primary_key=True, index=True)
@@ -58,6 +62,7 @@ class Recipe(Base):
     instructions = Column(Text, nullable=False)
     prep_time = Column(Integer, nullable=False)
     servings = Column(Integer, nullable=False)
+    difficulty = Column(String(20), nullable=False, server_default="medium")
 
     author_id = Column(Integer, ForeignKey("authors.id"), nullable=False, index=True)
     category_id = Column(
